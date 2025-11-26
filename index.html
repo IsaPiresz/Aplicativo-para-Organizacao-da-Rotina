@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotina Azul e Amarela - Organizador Visual</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/SEU_KIT_DO_FONT_AWESOME.js" crossorigin="anonymous"></script> 
+</head>
+<body>
+
+    <header class="header">
+        <h1> Linha do Dia</h1>
+        <button id="addTaskBtn" class="add-task-btn">➕ Adicionar Rotina</button>
+    </header>
+
+    <main class="container">
+        <section class="visual-agenda">
+            <h2>Agenda do Dia</h2>
+            <div id="timeline" class="timeline-container">
+                </div>
+        </section>
+        
+        <hr>
+
+        <section id="addTaskFormContainer" class="add-task-form-container hidden">
+            <h3>Criar Nova Tarefa</h3>
+            <form id="taskForm" class="task-form">
+                
+                <label for="taskName">Nome da Tarefa:</label>
+                <input type="text" id="taskName" required>
+
+                <label for="taskTime">Horário (HH:MM):</label>
+                <input type="time" id="taskTime" required>
+                
+                <label for="taskVisual">Visual (Ícone/Cor):</label>
+                <select id="taskVisual" required>
+                    <option value="color-blue">💙 Acordar</option>
+                    <option value="color-blue">💙 Cor Azul</option>
+                    <option value="color-yellow">💛 Cor Amarela</option>
+                    <option value="icon-brush">🎨 Higiene Pessoal</option>
+                    <option value="icon-food">🍔 Comer</option>
+                    <option value="icon-school">📚 Escola/Trabalho</option>
+                    <option value="icon-bed">🛌 Dormir</option>
+                    </select>
+
+                <label for="taskImageFile">Ou Carregar Imagem (Opcional):</label>
+                <input type="file" id="taskImageFile" accept="image/*">
+                
+                <label for="taskVibration">Orientação Sensorial (Som/Vibração):</label>
+                <select id="taskVibration">
+                    <option value="none">Nenhuma</option>
+                    <option value="sound-chime">🔔 Som Suave</option>
+                    <option value="vibrate-short">〰️ Vibração Curta</option>
+                    <option value="vibrate-long">〰️ Vibração Longa</option>
+                </select>
+
+                <label for="taskRepeat">Repetição Automática:</label>
+                <select id="taskRepeat">
+                    <option value="none">Apenas Hoje</option>
+                    <option value="weekdays">Segunda a Sexta</option>
+                    <option value="weekend">Fim de Semana</option>
+                    <option value="daily">Diariamente</option>
+                </select>
+
+                <button type="submit" class="save-task-btn">💾 Salvar Tarefa</button>
+                <button type="button" id="cancelTaskBtn" class="cancel-task-btn">❌ Cancelar</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="javascript.js"></script>
+</body>
+</html>

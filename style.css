@@ -1,0 +1,293 @@
+/* Variáveis de Cores */
+:root {
+    --primary-blue: #2b607c;      /* Azul Principal (Estrutura) */
+    --secondary-yellow: #ffc400;  /* Amarelo Secundário (Destaque) */
+    --background-light: #ffffff;  /* Fundo Suave */
+    --text-dark: #333333;         /* Texto Principal */
+    --success-green: #4CAF50;     /* Sucesso (Checklist) */
+}
+
+/* Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.add-task-btn {
+    background-color: var(--secondary-yellow);
+    color: var(--text-dark);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.add-task-btn:hover {
+    background-color: #FFDA57; /* Amarelo mais claro */
+}
+
+/* Formulário de Adição de Tarefa */
+.add-task-form-container {
+    padding: 20px;
+    border: 2px solid var(--primary-blue);
+    border-radius: 8px;
+    background-color: white;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.task-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.task-form input[type="text"],
+.task-form input[type="time"],
+.task-form input[type="file"],
+.task-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.save-task-btn, .cancel-task-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.save-task-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+.cancel-task-btn {
+    background-color: #ccc;
+    color: var(--text-dark);
+    transition: background-color 0.3s;
+}
+
+.save-task-btn:hover { background-color: #005A8D; }
+.cancel-task-btn:hover { background-color: #aaa; }
+
+.hidden {
+    display: none !important;
+}
+
+/* Agenda Visual (Linha do Tempo) */
+.timeline-container {
+    padding: 10px 0;
+    position: relative;
+}
+
+/* Linha central da timeline */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px; /* Alinhamento visual */
+    width: 4px;
+    background-color: var(--primary-blue);
+    border-radius: 2px;
+}
+
+.task-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+    padding: 15px;
+    background-color: white;
+    border-left: 8px solid var(--secondary-yellow); /* Destaque lateral */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Ponto na linha do tempo */
+.task-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -20px; /* Posiciona no centro da linha vertical */
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background-color: var(--secondary-yellow);
+    border: 3px solid var(--primary-blue);
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.task-time {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--primary-blue);
+    flex-shrink: 0;
+    width: 80px;
+    text-align: right;
+    margin-right: 20px;
+}
+
+.task-details {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.task-visual {
+    width: 60px;
+    height: 60px;
+    border-radius: 4px;
+    margin-right: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Estilos para Cores/Ícones */
+.task-visual.color-blue { background-color: var(--primary-blue); }
+.task-visual.color-yellow { background-color: var(--secondary-yellow); color: var(--text-dark); }
+.task-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.task-name {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Checklist e Transição */
+.checklist-container {
+    margin-top: 10px;
+    padding-left: 0;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: var(--primary-blue);
+}
+
+.checklist-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--primary-blue);
+    margin-right: 8px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.checklist-box.checked {
+    background-color: var(--success-green);
+    border-color: var(--success-green);
+    animation: bounce 0.5s ease-out; /* Animação simples de checklist */
+}
+
+.checklist-box.checked i {
+    color: white;
+}
+
+.task-completed {
+    background-color: var(--success-green) !important;
+    border-left-color: var(--success-green) !important;
+    opacity: 0.7;
+    transition: all 0.5s;
+}
+
+.task-completed .task-name {
+    text-decoration: line-through;
+    color: #fff;
+}
+
+/* Animação para checklist concluído */
+@keyframes bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Responsividade Básica */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+    }
+    .header h1 {
+        margin-bottom: 10px;
+    }
+    .task-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .task-time {
+        margin-bottom: 10px;
+        width: auto;
+        text-align: left;
+    }
+    .task-details {
+        width: 100%;
+    }
+}
